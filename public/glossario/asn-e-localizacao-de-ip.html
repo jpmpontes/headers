@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Provedor e localização de um IP (ASN): o que é e como funciona | Glossário Verifica</title>
+  <meta name="description" content="Todo IP público pertence a um bloco registrado em nome de uma organização, identificada por um número de sistema autônomo (ASN). Por ele dá para saber…">
+  <link rel="canonical" href="https://verifica.corevatech.com.br/glossario/asn-e-localizacao-de-ip.html">
+  <meta property="og:title" content="Provedor e localização de um IP (ASN): o que é e como funciona | Glossário Verifica">
+  <meta property="og:description" content="Todo IP público pertence a um bloco registrado em nome de uma organização, identificada por um número de sistema autônomo (ASN). Por ele dá para saber…">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://verifica.corevatech.com.br/glossario/asn-e-localizacao-de-ip.html">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/style.css">
+  <meta property="og:image" content="https://verifica.corevatech.com.br/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script src="/theme.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Ir para o conteúdo</a>
+  <div class="topbar"><div class="topbar-in"><a class="brand" href="https://corevatech.com.br" aria-label="Coreva Tech"><img src="/favicon.svg" alt="" width="36" height="36"><span>Coreva Tech</span></a><nav class="nav" aria-label="Seções"><a href="/">Verifica Segurança</a><a href="/status">Status de nuvens e serviços</a><a href="/glossario/" aria-current="page">Glossário</a><a href="/ip">Consulta de IP</a></nav><button id="theme" class="theme-btn" type="button" aria-label="Alternar tema claro ou escuro">☾</button><a class="btn-cta" href="https://corevatech.com.br" target="_blank" rel="noopener">Fale com a Coreva</a></div></div>
+  <main id="main" class="article">
+    <header>
+      <p class="crumb"><a href="/glossario/">Glossário</a> › <a href="/glossario/#dns">DNS</a></p>
+      <h1>Provedor e localização de um IP (ASN)</h1>
+      <p class="lead">Todo IP público pertence a um bloco registrado em nome de uma organização, identificada por um número de sistema autônomo (ASN). Por ele dá para saber quem opera o endereço e em que país o bloco foi registrado.</p>
+    </header>
+    <section><h2>Por que importa</h2>
+      <p>Saber quem hospeda um site ajuda a avaliar dependências, a investigar incidentes e a entender onde os dados trafegam. O país do registro, porém, não é a posição física do servidor: CDNs, anycast e VPNs fazem o IP aparecer em outro lugar. Para a LGPD, hospedar dados no exterior pode envolver a regra de transferência internacional, que o jurídico deve avaliar.</p>
+    </section>
+    <section><h2>Como o Verifica verifica</h2>
+      <p>Consultamos por DNS (serviço de mapeamento IP→ASN da Team Cymru) o provedor, o bloco e o país de registro dos endereços do site, além do nome reverso (rDNS). É um item informativo e não entra na nota. Não usamos banco de geolocalização, então não informamos cidade.</p>
+    </section>
+    <section><h2>Como corrigir</h2>
+      <p>Não há o que corrigir: é um retrato de onde o site está. Se o dado pessoal dos seus clientes não deveria sair do Brasil, confira com o provedor onde a hospedagem e os backups ficam e registre isso na política de privacidade.</p>
+    </section>
+    <section><h2>Veja também</h2>
+      <ul class="chips"><li><a href="/glossario/dns-servidores-de-nomes.html">Servidores de nomes, SOA e TTL</a></li><li><a href="/glossario/lgpd.html">LGPD (Lei Geral de Proteção de Dados)</a></li><li><a href="/glossario/ipv6.html">IPv6 (registro AAAA)</a></li></ul>
+    </section>
+    <section><h2>Referências</h2>
+      <ul class="refs"><li><a href="https://www.team-cymru.com/ip-asn-mapping" target="_blank" rel="noopener noreferrer">Team Cymru — IP to ASN Mapping</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc7020" target="_blank" rel="noopener noreferrer">RFC 7020 — The Internet Numbers Registry System</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc1930" target="_blank" rel="noopener noreferrer">RFC 1930 — Guidelines for creation, selection, and registration of an Autonomous System</a></li></ul>
+    </section>
+    <p class="try"><a class="btn" href="/">Analisar o meu domínio agora →</a></p>
+    <aside class="cta">
+      <strong>Quer ajuda para aplicar isso na sua empresa?</strong>
+      <span>A Coreva Tech atua em Infraestrutura, Segurança da Informação e Governança de TI.</span>
+      <a href="https://corevatech.com.br" target="_blank" rel="noopener">Fale com a Coreva Tech →</a>
+    </aside>
+    <footer>
+      <p class="foot-links"><a href="/">Verifica</a> · <a href="/status">Status</a> · <a href="/glossario/">Glossário</a> · <a href="/ip">Consulta de IP</a> · <a href="/privacidade">Privacidade</a></p>
+      Conteúdo educativo, atualizado em novembro de 2026; não substitui consultoria especializada. Encontrou um erro ou quer sugerir um termo? Escreva para <a href="mailto:contato@corevatech.com.br">contato@corevatech.com.br</a>.<br>
+      <a href="/privacidade">Política de Privacidade</a>
+    </footer>
+  </main>
+</body>
+</html>

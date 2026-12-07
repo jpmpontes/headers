@@ -11,6 +11,7 @@ const pages = {
   'index.html': fs.readFileSync(path.join(pub, 'index.html'), 'utf8'),
   'status.html': fs.readFileSync(path.join(pub, 'status.html'), 'utf8'),
   'privacidade.html': fs.readFileSync(path.join(pub, 'privacidade.html'), 'utf8'),
+  'ip.html': fs.readFileSync(path.join(pub, 'ip.html'), 'utf8'),
   'glossario/index.html': render()['glossario/index.html'],
   'glossario/csp.html': render()['glossario/csp.html'],
 };

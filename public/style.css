@@ -273,3 +273,21 @@ main:focus{outline:none}
 .note-info{padding:10px 14px;border:1px dashed var(--line);border-radius:10px;color:var(--muted);font-size:.9rem;line-height:1.5}
 .pillars{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
 .tab{flex-wrap:nowrap}
+
+/* ---- Consulta de IP ---- */
+.ipcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin:18px 0;box-shadow:var(--shadow)}
+.ipcard h2{margin:0 0 10px}
+.ip-big{font:700 clamp(1.5rem,5vw,2.4rem)/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:-.01em;word-break:break-all}
+.ip-actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 6px}
+.ipcard .searchform{max-width:none;margin:8px 0 0;box-shadow:none}
+.ipres{margin-top:14px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.ipres.priv{border-style:dashed}
+.ipres h3{display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:1.05rem}
+.ipaddr{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;word-break:break-all}
+.ipres dl{display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:6px 14px;margin:0}
+.ipres dt{color:var(--muted);font-size:.88rem}.ipres dd{margin:0;word-break:break-word}
+@media (max-width:640px){.ipres dl{grid-template-columns:1fr;gap:0}.ipres dd{margin-bottom:8px}}
+#ipstatus.error,.ipcard .error{color:var(--fail)}
+:root[data-theme=light] #ipstatus.error,:root[data-theme=light] .ipcard .error{color:#c62d27}
+@media (prefers-color-scheme:light){:root:not([data-theme]) #ipstatus.error,:root:not([data-theme]) .ipcard .error{color:#c62d27}}
+.hint a{color:var(--accent)}

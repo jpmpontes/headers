@@ -73,5 +73,5 @@ test('busca: normaliza acentos e acha por sinônimo', () => {
 });
 test('sitemap lista todas as páginas', () => {
   const sm = render()['sitemap.xml'];
-  assert.strictEqual((sm.match(/<loc>/g) || []).length, VERBETES.length + 4);
+  assert.strictEqual((sm.match(/<loc>/g) || []).length, VERBETES.length + 5);
 });

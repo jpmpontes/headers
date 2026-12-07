@@ -16,6 +16,10 @@
       "rewrite": "/status.html"
     },
     {
+      "route": "/ip",
+      "rewrite": "/ip.html"
+    },
+    {
       "route": "/api/*",
       "methods": [
         "GET"

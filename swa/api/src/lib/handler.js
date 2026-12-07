@@ -4,6 +4,7 @@ const crypto = require('node:crypto');
 const { normalize } = require('./scanner');
 const { fullScan } = require('./report');
 const turnstile = require('./turnstile');
+const { ipApi } = require('./ipinfo');
 
 const RATE_LIMIT = Number(process.env.RATE_LIMIT) || 10;          // scans/min por IP (por instância)
 const TARGET_RATE_LIMIT = Number(process.env.TARGET_RATE_LIMIT) || 6; // scans/min por domínio-alvo (por instância)
@@ -24,6 +25,7 @@ function makeLimiter(max) {
   };
 }
 const ipLimited = makeLimiter(RATE_LIMIT);
+const ipInfoLimited = makeLimiter(30);
 const targetLimited = makeLimiter(TARGET_RATE_LIMIT);
 
 // O Static Web Apps costuma enviar x-forwarded-for como "1.2.3.4:5678" (com porta).
@@ -70,6 +72,14 @@ async function handleScan({ target, token, ip, dkim, log = () => {} }) {
   }
 }
 
+// /api/ip: sem q devolve só o IP do visitante; com q consulta IP ou domínio (DNS). Não registramos o IP consultado.
+async function handleIp({ q, ip, log = () => {} }) {
+  if (ipInfoLimited(ip)) return { status: 429, body: { error: 'Muitas requisições. Tente novamente em 1 minuto.' } };
+  const r = await ipApi({ q, clientIp: ip });
+  log({ ev: 'ip', ok: r.status === 200, kind: q ? 'consulta' : 'meuip', ip: anon(ip) });
+  return r;
+}
+
 const getConfig = () => ({ status: 200, body: { turnstileSiteKey: turnstile.enabled ? turnstile.siteKey : null } });
 
 // Headers das respostas JSON da API (os do site estático ficam em staticwebapp.config.json).
@@ -81,4 +91,4 @@ const JSON_HEADERS = {
   'Referrer-Policy': 'no-referrer',
 };
 
-module.exports = { handleScan, getConfig, clientIp, JSON_HEADERS };
+module.exports = { handleScan, handleIp, getConfig, clientIp, JSON_HEADERS };

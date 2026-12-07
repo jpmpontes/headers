@@ -8,6 +8,7 @@ const { checkTls } = require('./tlscheck');
 const { checkDns } = require('./dnscheck');
 const { checkEmail } = require('./emailcheck');
 const { checkPrivacy } = require('./cookiecheck');
+const { addHosting } = require('./ipinfo');
 const { gradeOf } = require('./common');
 
 const SECTION_DEADLINE_MS = 18000;
@@ -41,7 +42,7 @@ async function fullScan(input, { dkim } = {}) {
     headers: () => scan(raw).then(headersSection),
     tls: () => checkTls(host),
     email: () => (isName ? checkEmail(host, { dkim }) : Promise.reject(new Error(NOT_APPLICABLE))),
-    dns: () => (isName ? checkDns(host) : Promise.reject(new Error(NOT_APPLICABLE))),
+    dns: () => (isName ? checkDns(host).then((sec) => addHosting(sec, host)) : Promise.reject(new Error(NOT_APPLICABLE))),
     cookies: () => checkPrivacy(raw),
   };
   const ALL = [...ORDER, ...EXTRA];

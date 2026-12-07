@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Consulta de IP | Verifica — Coreva Tech</title>
+  <meta name="description" content="Veja o seu endereço IP atual e consulte o provedor (ASN), o país de registro e o nome reverso de qualquer IP ou domínio. Consulta feita só por DNS.">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/style.css">
+  <meta property="og:image" content="https://verifica.corevatech.com.br/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Verifica, da Coreva Tech: veja como o seu domínio aparece para um atacante">
+  <meta name="twitter:card" content="summary_large_image">
+  <script src="/theme.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Ir para o conteúdo</a>
+  <div class="topbar"><div class="topbar-in"><a class="brand" href="https://corevatech.com.br" aria-label="Coreva Tech"><img src="/favicon.svg" alt="" width="36" height="36"><span>Coreva Tech</span></a><nav class="nav" aria-label="Seções"><a href="/">Verifica Segurança</a><a href="/status">Status de nuvens e serviços</a><a href="/glossario/">Glossário</a><a href="/ip" aria-current="page">Consulta de IP</a></nav><button id="theme" class="theme-btn" type="button" aria-label="Alternar tema claro ou escuro">☾</button><a class="btn-cta" href="https://corevatech.com.br" target="_blank" rel="noopener">Fale com a Coreva</a></div></div>
+  <main id="main">
+    <header>
+      <h1>Consulta <span>de IP</span></h1>
+      <p>Veja o endereço IP que o nosso servidor enxerga e descubra de quem é qualquer IP ou domínio: provedor, país de registro do bloco e nome reverso. A consulta é feita só por DNS, sem conectar ao endereço consultado.</p>
+    </header>
+
+    <section class="ipcard" aria-labelledby="h-meu">
+      <h2 id="h-meu">Seu IP atual</h2>
+      <div class="ip-big" id="meuip" aria-live="polite">Carregando…</div>
+      <p class="hint" id="meuip-nota">Este é o endereço que o nosso servidor recebeu na sua conexão. Com VPN, proxy ou rede corporativa, pode ser diferente do IP do seu equipamento.</p>
+      <div class="ip-actions">
+        <button id="meuip-det" type="button" disabled>Ver provedor e país de registro</button>
+        <button id="meuip-copy" type="button" class="secondary" disabled>Copiar IP</button>
+      </div>
+      <p class="hint">Para mostrar o provedor, enviamos o seu IP, que é um dado público, ao serviço de mapeamento IP→ASN da Team Cymru, por consulta DNS. Isso só acontece quando você clica no botão.</p>
+      <div id="meuip-res"></div>
+    </section>
+
+    <section class="ipcard" aria-labelledby="h-q">
+      <h2 id="h-q">Consultar outro IP ou domínio</h2>
+      <form id="ipform" class="searchform" autocomplete="off">
+        <label for="ipq" class="sr">Endereço IP ou domínio</label>
+        <input id="ipq" name="q" type="text" placeholder="8.8.8.8, 2001:4860:4860::8888 ou exemplo.com.br" inputmode="url" autocapitalize="none" spellcheck="false" maxlength="300" required>
+        <button type="submit" id="ipgo">Consultar</button>
+      </form>
+      <div id="ipstatus" role="status" aria-live="polite"></div>
+      <div id="ipres"></div>
+    </section>
+
+    <p class="hint">O país exibido é o do <strong>registro</strong> do bloco de IPs na entidade que o distribui, e não a localização física do equipamento. Em CDNs, VPNs e redes de operadoras, o IP pode estar longe do usuário ou do servidor. Para saber como um site se protege, use o <a href="/">Verifica Segurança</a>.</p>
+    <footer>
+      <p class="foot-links"><a href="/">Verifica</a> · <a href="/status">Status</a> · <a href="/glossario/">Glossário</a> · <a href="/ip">Consulta de IP</a> · <a href="/privacidade">Privacidade</a></p>
+      Consulta informativa feita só por DNS (inclusive ao serviço público de mapeamento IP→ASN da Team Cymru); não conectamos ao endereço consultado, não guardamos o IP consultado e não usamos banco de geolocalização.<br>
+      Nomes de empresas são usados apenas para identificá-las; não há parceria nem endosso. <a href="/privacidade">Política de Privacidade</a> · <a href="mailto:contato@corevatech.com.br">contato@corevatech.com.br</a>
+    </footer>
+  </main>
+  <script src="/ip.js"></script>
+</body>
+</html>

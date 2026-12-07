@@ -25,6 +25,7 @@ const CHECK_MAP = {
   ipv6: 'ipv6', caa: 'caa', dnssec: 'dnssec', cname: 'subdomain-takeover',
   mx: 'registro-mx', mxrdns: 'registro-mx', spf: 'spf', dkim: 'dkim', dmarc: 'dmarc', dmarcrep: 'dmarc', mtasts: 'mta-sts', mtastspol: 'mta-sts', tlsrpt: 'tls-rpt',
   starttls: 'starttls', mxcert: 'starttls', dane: 'dane', bimi: 'bimi',
+  hosting: 'asn-e-localizacao-de-ip',
   ckpre: 'cookies-e-consentimento', ckexpiry: 'cookies-e-consentimento', ckflags: 'cookies-seguros', cktrackers: 'rastreadores-e-pixels', ckcmp: 'plataformas-de-consentimento', ckpolicy: 'politica-de-privacidade',
 };
 delete CHECK_MAP.hsts_;

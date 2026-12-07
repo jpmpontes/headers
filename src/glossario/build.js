@@ -46,10 +46,10 @@ const HEAD = (title, desc, canonical) => `<!doctype html>
   <meta name="twitter:card" content="summary_large_image">
   <script src="/theme.js"></script>
 </head>`;
-const NAV = () => '<nav class="nav" aria-label="Seções"><a href="/">Verifica Segurança</a><a href="/status">Status de nuvens e serviços</a><a href="/glossario/" aria-current="page">Glossário</a></nav>';
+const NAV = () => '<nav class="nav" aria-label="Seções"><a href="/">Verifica Segurança</a><a href="/status">Status de nuvens e serviços</a><a href="/glossario/" aria-current="page">Glossário</a><a href="/ip">Consulta de IP</a></nav>';
 const TOPBAR = `<div class="topbar"><div class="topbar-in"><a class="brand" href="https://corevatech.com.br" aria-label="Coreva Tech"><img src="/favicon.svg" alt="" width="36" height="36"><span>Coreva Tech</span></a>${NAV()}<button id="theme" class="theme-btn" type="button" aria-label="Alternar tema claro ou escuro">☾</button><a class="btn-cta" href="https://corevatech.com.br" target="_blank" rel="noopener">Fale com a Coreva</a></div></div>`;
 const FOOT = `<footer>
-      <p class="foot-links"><a href="/">Verifica</a> · <a href="/status">Status</a> · <a href="/glossario/">Glossário</a> · <a href="/privacidade">Privacidade</a></p>
+      <p class="foot-links"><a href="/">Verifica</a> · <a href="/status">Status</a> · <a href="/glossario/">Glossário</a> · <a href="/ip">Consulta de IP</a> · <a href="/privacidade">Privacidade</a></p>
       Conteúdo educativo, atualizado em ${REVISAO}; não substitui consultoria especializada. Encontrou um erro ou quer sugerir um termo? Escreva para <a href="mailto:contato@corevatech.com.br">contato@corevatech.com.br</a>.<br>
       <a href="/privacidade">Política de Privacidade</a>
     </footer>`;
@@ -122,7 +122,7 @@ function indice() {
 }
 
 function sitemap() {
-  const urls = ['/', '/status', '/privacidade', '/glossario/', ...VERBETES.map((v) => `/glossario/${v.slug}.html`)];
+  const urls = ['/', '/status', '/ip', '/privacidade', '/glossario/', ...VERBETES.map((v) => `/glossario/${v.slug}.html`)];
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${BASE}${u}</loc></url>`).join('\n')}\n</urlset>\n`;
 }
 
