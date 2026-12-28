@@ -3,6 +3,7 @@
   <url><loc>https://verifica.corevatech.com.br/</loc></url>
   <url><loc>https://verifica.corevatech.com.br/status</loc></url>
   <url><loc>https://verifica.corevatech.com.br/ip</loc></url>
+  <url><loc>https://verifica.corevatech.com.br/analisar-email</loc></url>
   <url><loc>https://verifica.corevatech.com.br/privacidade</loc></url>
   <url><loc>https://verifica.corevatech.com.br/glossario/</loc></url>
   <url><loc>https://verifica.corevatech.com.br/glossario/https.html</loc></url>
@@ -29,6 +30,8 @@
   <url><loc>https://verifica.corevatech.com.br/glossario/spf.html</loc></url>
   <url><loc>https://verifica.corevatech.com.br/glossario/dkim.html</loc></url>
   <url><loc>https://verifica.corevatech.com.br/glossario/dmarc.html</loc></url>
+  <url><loc>https://verifica.corevatech.com.br/glossario/cabecalho-de-email.html</loc></url>
+  <url><loc>https://verifica.corevatech.com.br/glossario/dominios-parecidos.html</loc></url>
   <url><loc>https://verifica.corevatech.com.br/glossario/mta-sts.html</loc></url>
   <url><loc>https://verifica.corevatech.com.br/glossario/tls-rpt.html</loc></url>
   <url><loc>https://verifica.corevatech.com.br/glossario/starttls.html</loc></url>

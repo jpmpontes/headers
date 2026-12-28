@@ -8,6 +8,7 @@ const { fullScan } = require('./src/report');
 const turnstile = require('./src/turnstile');
 const { getStatus } = require('./src/status');
 const { ipApi } = require('./src/ipinfo');
+const { mailDomApi } = require('./src/maildom');
 
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = process.env.HOST || '0.0.0.0';
@@ -56,6 +57,9 @@ const FILES = {
   '/status.js': ['status.js', 'text/javascript; charset=utf-8'],
   '/ip': ['ip.html', 'text/html; charset=utf-8'],
   '/ip.js': ['ip.js', 'text/javascript; charset=utf-8'],
+  '/analisar-email': ['analisar-email.html', 'text/html; charset=utf-8'],
+  '/analisar-email.js': ['analisar-email.js', 'text/javascript; charset=utf-8'],
+  '/emailhdr.js': ['emailhdr.js', 'text/javascript; charset=utf-8'],
   '/glossario.js': ['glossario.js', 'text/javascript; charset=utf-8'],
   '/theme.js': ['theme.js', 'text/javascript; charset=utf-8'],
   '/og.png': ['og.png', 'image/png'],
@@ -81,6 +85,7 @@ function makeLimiter(max) {
 const ipLimited = makeLimiter(RATE_LIMIT);
 const targetLimited = makeLimiter(TARGET_RATE_LIMIT);
 const ipInfoLimited = makeLimiter(30); // /api/ip: só consultas DNS, limite por IP do visitante
+const mailDomLimited = makeLimiter(30); // /api/maildom: só consultas DNS do domínio do remetente
 const statusLimited = makeLimiter(60); // /api/status: leitura de cache, limite folgado
 let inflight = 0;
 
@@ -151,6 +156,13 @@ const server = http.createServer(async (req, res) => {
     const q = url.searchParams.get('q');
     const r = await ipApi({ q, clientIp: ip });
     log({ ev: 'ip', ok: r.status === 200, kind: q ? 'consulta' : 'meuip', ip: anon(ip) }); // não registramos o IP consultado
+    return json(res, r.status, r.body);
+  }
+  if (url.pathname === '/api/maildom') { // SPF, DMARC e MX do domínio de um remetente (DNS). Não registramos os domínios consultados.
+    const ip = clientIp(req);
+    if (mailDomLimited(ip)) return json(res, 429, { error: 'Muitas requisições. Tente novamente em 1 minuto.' });
+    const r = await mailDomApi({ d: url.searchParams.get('d') });
+    log({ ev: 'maildom', ok: r.status === 200, ip: anon(ip) });
     return json(res, r.status, r.body);
   }
   if (url.pathname === '/api/status') { // independente do scanner: não usa SSRF nem o limite por domínio (URLs fixas)

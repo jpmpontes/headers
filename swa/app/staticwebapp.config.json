@@ -20,6 +20,10 @@
       "rewrite": "/ip.html"
     },
     {
+      "route": "/analisar-email",
+      "rewrite": "/analisar-email.html"
+    },
+    {
       "route": "/api/*",
       "methods": [
         "GET"

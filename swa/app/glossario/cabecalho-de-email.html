@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cabeçalho de e-mail (headers): o que é e como funciona | Glossário Verifica</title>
+  <meta name="description" content="Bloco de linhas técnicas que acompanha toda mensagem e registra quem enviou, por quais servidores ela passou e se o remetente foi autenticado (SPF, DKIM…">
+  <link rel="canonical" href="https://verifica.corevatech.com.br/glossario/cabecalho-de-email.html">
+  <meta property="og:title" content="Cabeçalho de e-mail (headers): o que é e como funciona | Glossário Verifica">
+  <meta property="og:description" content="Bloco de linhas técnicas que acompanha toda mensagem e registra quem enviou, por quais servidores ela passou e se o remetente foi autenticado (SPF, DKIM…">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://verifica.corevatech.com.br/glossario/cabecalho-de-email.html">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/style.css">
+  <meta property="og:image" content="https://verifica.corevatech.com.br/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script src="/theme.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Ir para o conteúdo</a>
+  <div class="topbar"><div class="topbar-in"><a class="brand" href="https://corevatech.com.br" aria-label="Coreva Tech"><img src="/favicon.svg" alt="" width="36" height="36"><span>Coreva Tech</span></a><nav class="nav" aria-label="Seções"><a href="/">Verifica Segurança</a><a href="/status">Status de nuvens e serviços</a><a href="/glossario/" aria-current="page">Glossário</a><a href="/ip">Consulta de IP</a><a href="/analisar-email">Analisar e-mail</a></nav><button id="theme" class="theme-btn" type="button" aria-label="Alternar tema claro ou escuro">☾</button><a class="btn-cta" href="https://corevatech.com.br" target="_blank" rel="noopener">Fale com a Coreva</a></div></div>
+  <main id="main" class="article">
+    <header>
+      <p class="crumb"><a href="/glossario/">Glossário</a> › <a href="/glossario/#email">Autenticação e segurança de e-mail</a></p>
+      <h1>Cabeçalho de e-mail (headers)</h1>
+      <p class="lead">Bloco de linhas técnicas que acompanha toda mensagem e registra quem enviou, por quais servidores ela passou e se o remetente foi autenticado (SPF, DKIM e DMARC). Fica escondido, mas pode ser copiado em &quot;Mostrar original&quot; ou &quot;Exibir origem&quot;.</p>
+    </header>
+    <section><h2>Por que importa</h2>
+      <p>É a melhor evidência para investigar um e-mail suspeito. O que aparece no topo do cabeçalho foi escrito pelo servidor de quem recebeu e merece confiança; as linhas mais antigas foram escritas no caminho e podem ter sido forjadas por quem enviou. Por isso a análise dá peso ao resultado de autenticação mais recente (Authentication-Results) e trata o resto como pista.</p>
+    </section>
+    <section><h2>Como o Verifica verifica</h2>
+      <p>A página &quot;Analisar e-mail&quot; lê o cabeçalho colado no seu próprio navegador e procura sinais de risco: resultado de SPF, DKIM e DMARC, alinhamento entre o remetente visível e o autenticado, Reply-To suspeito, domínio parecido com o de uma marca, marcações de spam do provedor, datas incoerentes e o provedor do servidor de origem. O conteúdo do e-mail não é enviado ao servidor. O resultado é uma lista de sinais, não um veredito.</p>
+    </section>
+    <section><h2>Como corrigir</h2>
+      <p>Em caso de dúvida, não clique em links nem abra anexos. Confirme com o remetente por outro canal (telefone ou o site oficial digitado por você). Se a mensagem for de golpe, encaminhe o cabeçalho completo ao time de TI e use o botão de denúncia de phishing do provedor.</p>
+      <p>Para copiar o cabeçalho: no Gmail, &quot;Mostrar original&quot;; no Outlook, &quot;Exibir origem da mensagem&quot; (ou Arquivo, Propriedades, Cabeçalhos de internet); no Thunderbird, Ctrl+U; no Apple Mail, Exibir, Mensagem, Todos os cabeçalhos.</p>
+    </section>
+    <section><h2>Veja também</h2>
+      <ul class="chips"><li><a href="/glossario/spf.html">SPF (Sender Policy Framework)</a></li><li><a href="/glossario/dkim.html">DKIM (DomainKeys Identified Mail)</a></li><li><a href="/glossario/dmarc.html">DMARC</a></li><li><a href="/glossario/phishing.html">Phishing</a></li><li><a href="/glossario/spoofing-de-email.html">Spoofing de e-mail (falsificação de remetente)</a></li><li><a href="/glossario/dominios-parecidos.html">Domínios parecidos (typosquatting e homógrafos)</a></li></ul>
+    </section>
+    <section><h2>Referências</h2>
+      <ul class="refs"><li><a href="https://datatracker.ietf.org/doc/html/rfc5322" target="_blank" rel="noopener noreferrer">RFC 5322 — Internet Message Format</a></li><li><a href="https://datatracker.ietf.org/doc/html/rfc8601" target="_blank" rel="noopener noreferrer">RFC 8601 — Authentication-Results</a></li></ul>
+    </section>
+    <p class="try"><a class="btn" href="/">Analisar o meu domínio agora →</a></p>
+    <aside class="cta">
+      <strong>Quer ajuda para aplicar isso na sua empresa?</strong>
+      <span>A Coreva Tech atua em Infraestrutura, Segurança da Informação e Governança de TI.</span>
+      <a href="https://corevatech.com.br" target="_blank" rel="noopener">Fale com a Coreva Tech →</a>
+    </aside>
+    <footer>
+      <p class="foot-links"><a href="/">Verifica</a> · <a href="/status">Status</a> · <a href="/glossario/">Glossário</a> · <a href="/ip">Consulta de IP</a> · <a href="/analisar-email">Analisar e-mail</a> · <a href="/privacidade">Privacidade</a></p>
+      Conteúdo educativo, atualizado em novembro de 2026; não substitui consultoria especializada. Encontrou um erro ou quer sugerir um termo? Escreva para <a href="mailto:contato@corevatech.com.br">contato@corevatech.com.br</a>.<br>
+      <a href="/privacidade">Política de Privacidade</a>
+    </footer>
+  </main>
+</body>
+</html>

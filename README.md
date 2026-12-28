@@ -92,3 +92,14 @@ Páginas estáticas, uma por verbete (46), geradas a partir de `src/glossario/*.
 ## Consulta de IP (/ip)
 
 `src/ipinfo.js` consulta, só por DNS, o ASN, o provedor, o bloco, o país de **registro** e o rDNS de um IP (serviço IP→ASN da Team Cymru; sem banco de geolocalização, portanto sem cidade). `GET /api/ip` devolve apenas o IP que o servidor enxerga (nenhum terceiro é consultado); `GET /api/ip?q=<ip|domínio>` faz a consulta completa, recusando endereços privados e reservados. Há cache de 10 min, limite de 30 req/min por IP e os logs não registram o IP consultado. O relatório de DNS ganhou o item informativo "Onde o site está hospedado" (fora da nota). Cidade/região exigiria um banco como o DB-IP Lite (CC BY 4.0) e uma biblioteca para lê-lo.
+
+## Analisar e-mail suspeito (/analisar-email)
+
+Página em que a pessoa cola o **cabeçalho** de um e-mail e recebe uma lista de **sinais de risco** (alto risco, atenção, sem sinais fortes). Não é um veredito: há falsos positivos e falsos negativos.
+
+- **Leitura no navegador:** `public/emailhdr.js` (parser + regras) roda no cliente e também no Node (testes). O texto colado nunca vai em requisição; só o corpo até a primeira linha em branco é lido.
+- **O que sai do navegador (opcional):** o IP que entregou a mensagem (`/api/ip?q=`) e o domínio do remetente (`/api/maildom?d=`, até 3 domínios: existe? SPF, DMARC, MX, só DNS). A caixa "analisar só no navegador" desliga as duas.
+- **Confiança:** só o `Authentication-Results` (ou `Received-SPF`) do topo vale; linhas mais antigas podem ser forjadas. O IP de entrega vem do registro do provedor; os saltos mais antigos de `Received` são só pista.
+- **Sinais:** SPF/DKIM/DMARC, alinhamento com o remetente visível, nome exibido com outro e-mail, domínio imitando marcas (lista em `MARCAS`), punycode, Reply-To, marcações de spam (X-Spam, SCL, Forefront), datas e ordem dos Received, domínio inexistente/sem DMARC, rDNS do servidor.
+- **Fora desta versão:** análise do texto e dos links (MIME), idade do domínio (RDAP) e receber e-mail de teste (exige servidor MX próprio).
+- Os dois endpoints são GET, com limite de 30/min por IP, e o log não registra IP nem domínios consultados.

@@ -12,6 +12,7 @@ const pages = {
   'status.html': fs.readFileSync(path.join(pub, 'status.html'), 'utf8'),
   'privacidade.html': fs.readFileSync(path.join(pub, 'privacidade.html'), 'utf8'),
   'ip.html': fs.readFileSync(path.join(pub, 'ip.html'), 'utf8'),
+  'analisar-email.html': fs.readFileSync(path.join(pub, 'analisar-email.html'), 'utf8'),
   'glossario/index.html': render()['glossario/index.html'],
   'glossario/csp.html': render()['glossario/csp.html'],
 };
@@ -49,7 +50,7 @@ test('index tem hero, skeleton, medidor e CTA contextual; status tem skeleton', 
   assert.ok(pages['status.html'].includes('skel-pc'));
 });
 test('app.js e theme.js: sem innerHTML/eval; tema guarda em try/catch', () => {
-  for (const f of ['app.js', 'theme.js']) {
+  for (const f of ['app.js', 'theme.js', 'ip.js', 'analisar-email.js', 'emailhdr.js']) {
     const s = fs.readFileSync(path.join(pub, f), 'utf8');
     assert.ok(!/innerHTML|eval\(|document\.write/.test(s), f);
   }
@@ -59,4 +60,17 @@ test('app.js e theme.js: sem innerHTML/eval; tema guarda em try/catch', () => {
 test('CSS: variáveis de tema, foco visível, movimento reduzido e contraste do botão claro', () => {
   const c = fs.readFileSync(path.join(pub, 'style.css'), 'utf8');
   for (const k of [':root[data-theme=light]', ':root[data-theme=dark]', ':focus-visible', 'prefers-reduced-motion', '--accent:#087560']) assert.ok(c.includes(k), k);
+});
+
+test('todas as páginas trazem o link "Analisar e-mail" no menu', () => {
+  for (const [n, h] of Object.entries(pages)) assert.match(h, /<a href="\/analisar-email"[^>]*>Analisar e-mail<\/a><\/nav>/, n);
+});
+test('analisar-email: textarea, opção offline, resultado oculto e aviso de que o texto não é enviado', () => {
+  const h = pages['analisar-email.html'];
+  for (const id of ['id="hdr"', 'id="offline"', 'id="go"', 'id="exemplo"', 'id="resultado" class="ipcard" aria-labelledby="h-res" hidden', 'id="estado" role="status"']) assert.ok(h.includes(id), id);
+  assert.match(h, /não é enviado/);
+  const js = fs.readFileSync(path.join(pub, 'analisar-email.js'), 'utf8');
+  assert.ok(!/\$\('hdr'\)\.value[^;]*fetch|body:|method:\s*['"]POST/.test(js)); // o texto colado nunca vai em requisição
+  assert.ok(!/localStorage|sessionStorage|sendBeacon/.test(js));
+  assert.ok(/api\/maildom/.test(js) && /api\/ip/.test(js));
 });

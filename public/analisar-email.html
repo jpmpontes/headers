@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Analisar e-mail suspeito | Verifica — Coreva Tech</title>
+  <meta name="description" content="Cole o cabeçalho de um e-mail suspeito e veja sinais de spam e phishing: SPF, DKIM, DMARC, remetente imitado, Reply-To e origem do envio. A leitura é feita no seu navegador.">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/style.css">
+  <meta property="og:image" content="https://verifica.corevatech.com.br/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Verifica, da Coreva Tech: veja como o seu domínio aparece para um atacante">
+  <meta name="twitter:card" content="summary_large_image">
+  <script src="/theme.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Ir para o conteúdo</a>
+  <div class="topbar"><div class="topbar-in"><a class="brand" href="https://corevatech.com.br" aria-label="Coreva Tech"><img src="/favicon.svg" alt="" width="36" height="36"><span>Coreva Tech</span></a><nav class="nav" aria-label="Seções"><a href="/">Verifica Segurança</a><a href="/status">Status de nuvens e serviços</a><a href="/glossario/">Glossário</a><a href="/ip">Consulta de IP</a><a href="/analisar-email" aria-current="page">Analisar e-mail</a></nav><button id="theme" class="theme-btn" type="button" aria-label="Alternar tema claro ou escuro">☾</button><a class="btn-cta" href="https://corevatech.com.br" target="_blank" rel="noopener">Fale com a Coreva</a></div></div>
+  <main id="main">
+    <header>
+      <h1>Analisar <span>e-mail suspeito</span></h1>
+      <p>Recebeu uma mensagem estranha? Cole o cabeçalho dela aqui e veja sinais de spam e de phishing. A leitura é feita no seu navegador: o conteúdo do e-mail não é enviado para o nosso servidor.</p>
+    </header>
+
+    <section class="ipcard" aria-labelledby="h-cab">
+      <h2 id="h-cab">Cabeçalho do e-mail</h2>
+      <details class="howto">
+        <summary>Como copiar o cabeçalho completo</summary>
+        <ul>
+          <li><strong>Gmail:</strong> abra o e-mail, clique nos três pontinhos e em "Mostrar original" e depois em "Copiar para a área de transferência".</li>
+          <li><strong>Outlook (web ou novo):</strong> abra o e-mail, menu "..." , "Exibir" e "Exibir origem da mensagem".</li>
+          <li><strong>Outlook clássico:</strong> clique duas vezes no e-mail, Arquivo, Propriedades e copie "Cabeçalhos de internet".</li>
+          <li><strong>Apple Mail:</strong> Exibir, Mensagem, Todos os cabeçalhos. <strong>Thunderbird:</strong> Ctrl+U.</li>
+        </ul>
+        <p class="hint">Se o texto vier com o conteúdo da mensagem junto, tudo bem: só lemos as linhas do cabeçalho, até a primeira linha em branco, e o restante é ignorado.</p>
+      </details>
+      <label for="hdr" class="sr">Cabeçalho do e-mail</label>
+      <textarea id="hdr" rows="10" spellcheck="false" autocomplete="off" autocapitalize="none" placeholder="Received: from ...&#10;Authentication-Results: ...&#10;From: ..."></textarea>
+      <label class="check-opt" for="offline"><input type="checkbox" id="offline"> Analisar só no navegador, sem consultar a internet</label>
+      <p class="hint" id="envio">Ao analisar, enviamos ao nosso servidor apenas dois dados públicos: o IP do servidor que entregou a mensagem (para descobrir o provedor e o país de registro) e o domínio do remetente (para ver SPF e DMARC). Marque a caixa acima para que nada saia do seu navegador.</p>
+      <div class="ip-actions">
+        <button id="go" type="button">Analisar</button>
+        <button id="exemplo" type="button" class="secondary">Testar com um exemplo</button>
+        <button id="limpar" type="button" class="secondary">Limpar</button>
+      </div>
+      <div id="estado" role="status" aria-live="polite"></div>
+    </section>
+
+    <section id="resultado" class="ipcard" aria-labelledby="h-res" hidden>
+      <h2 id="h-res" tabindex="-1">Resultado</h2>
+      <div id="veredito"></div>
+      <div id="sinais"></div>
+      <details class="howto" id="detalhes-box">
+        <summary>O que identificamos no cabeçalho</summary>
+        <div id="detalhes"></div>
+      </details>
+    </section>
+
+    <p class="hint"><strong>Importante:</strong> esta análise aponta <em>sinais de risco</em>, não é um veredito. Há e-mails legítimos mal configurados que parecem suspeitos e golpes bem feitos que passam sem alerta. Só confiamos no resultado de autenticação mais recente do cabeçalho (o do seu provedor); as linhas mais antigas podem ter sido forjadas. Não analisamos o texto nem os links da mensagem. Saiba mais no <a href="/glossario/cabecalho-de-email.html">glossário</a>, e, para checar o domínio de uma empresa, use o <a href="/">Verifica Segurança</a>.</p>
+    <footer>
+      <p class="foot-links"><a href="/">Verifica</a> · <a href="/status">Status</a> · <a href="/glossario/">Glossário</a> · <a href="/ip">Consulta de IP</a> · <a href="/analisar-email">Analisar e-mail</a> · <a href="/privacidade">Privacidade</a></p>
+      O cabeçalho colado é lido no seu navegador e não é enviado nem guardado por nós. Só o IP de origem e o domínio do remetente, que são dados públicos, são consultados por DNS (inclusive ao serviço de mapeamento IP→ASN da Team Cymru) e não são registrados.<br>
+      Nomes de empresas são usados apenas para identificá-las; não há parceria nem endosso. <a href="/privacidade">Política de Privacidade</a> · <a href="mailto:contato@corevatech.com.br">contato@corevatech.com.br</a>
+    </footer>
+  </main>
+  <script src="/emailhdr.js"></script>
+  <script src="/analisar-email.js"></script>
+</body>
+</html>
