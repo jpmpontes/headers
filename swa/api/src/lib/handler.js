@@ -6,6 +6,7 @@ const { fullScan } = require('./report');
 const turnstile = require('./turnstile');
 const { ipApi } = require('./ipinfo');
 const { mailDomApi } = require('./maildom');
+const { lookalikeApi } = require('./lookalike');
 
 const RATE_LIMIT = Number(process.env.RATE_LIMIT) || 10;          // scans/min por IP (por instância)
 const TARGET_RATE_LIMIT = Number(process.env.TARGET_RATE_LIMIT) || 6; // scans/min por domínio-alvo (por instância)
@@ -28,6 +29,7 @@ function makeLimiter(max) {
 const ipLimited = makeLimiter(RATE_LIMIT);
 const ipInfoLimited = makeLimiter(30);
 const mailDomLimited = makeLimiter(30);
+const lookalikeLimited = makeLimiter(6);
 const targetLimited = makeLimiter(TARGET_RATE_LIMIT);
 
 // O Static Web Apps costuma enviar x-forwarded-for como "1.2.3.4:5678" (com porta).
@@ -90,6 +92,14 @@ async function handleMailDom({ d, ip, log = () => {} }) {
   return r;
 }
 
+// /api/lookalike: variações do domínio que já estão registradas (DNS). Não registramos o domínio consultado.
+async function handleLookalike({ d, ip, log = () => {} }) {
+  if (lookalikeLimited(ip)) return { status: 429, body: { error: 'Muitas requisições. Tente novamente em 1 minuto.' } };
+  const r = await lookalikeApi({ d });
+  log({ ev: 'lookalike', ok: r.status === 200, ip: anon(ip) });
+  return r;
+}
+
 const getConfig = () => ({ status: 200, body: { turnstileSiteKey: turnstile.enabled ? turnstile.siteKey : null } });
 
 // Headers das respostas JSON da API (os do site estático ficam em staticwebapp.config.json).
@@ -101,4 +111,4 @@ const JSON_HEADERS = {
   'Referrer-Policy': 'no-referrer',
 };
 
-module.exports = { handleScan, handleIp, handleMailDom, getConfig, clientIp, JSON_HEADERS };
+module.exports = { handleScan, handleIp, handleMailDom, handleLookalike, getConfig, clientIp, JSON_HEADERS };

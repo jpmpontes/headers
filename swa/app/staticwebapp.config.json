@@ -24,6 +24,10 @@
       "rewrite": "/analisar-email.html"
     },
     {
+      "route": "/dominios-parecidos",
+      "rewrite": "/dominios-parecidos.html"
+    },
+    {
       "route": "/api/*",
       "methods": [
         "GET"

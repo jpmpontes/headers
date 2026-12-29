@@ -9,6 +9,7 @@ const turnstile = require('./src/turnstile');
 const { getStatus } = require('./src/status');
 const { ipApi } = require('./src/ipinfo');
 const { mailDomApi } = require('./src/maildom');
+const { lookalikeApi } = require('./src/lookalike');
 
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = process.env.HOST || '0.0.0.0';
@@ -58,6 +59,8 @@ const FILES = {
   '/ip': ['ip.html', 'text/html; charset=utf-8'],
   '/ip.js': ['ip.js', 'text/javascript; charset=utf-8'],
   '/analisar-email': ['analisar-email.html', 'text/html; charset=utf-8'],
+  '/dominios-parecidos': ['dominios-parecidos.html', 'text/html; charset=utf-8'],
+  '/dominios-parecidos.js': ['dominios-parecidos.js', 'text/javascript; charset=utf-8'],
   '/analisar-email.js': ['analisar-email.js', 'text/javascript; charset=utf-8'],
   '/emailhdr.js': ['emailhdr.js', 'text/javascript; charset=utf-8'],
   '/glossario.js': ['glossario.js', 'text/javascript; charset=utf-8'],
@@ -86,6 +89,7 @@ const ipLimited = makeLimiter(RATE_LIMIT);
 const targetLimited = makeLimiter(TARGET_RATE_LIMIT);
 const ipInfoLimited = makeLimiter(30); // /api/ip: só consultas DNS, limite por IP do visitante
 const mailDomLimited = makeLimiter(30); // /api/maildom: só consultas DNS do domínio do remetente
+const lookalikeLimited = makeLimiter(6); // /api/lookalike: centenas de consultas DNS por chamada, limite bem menor
 const statusLimited = makeLimiter(60); // /api/status: leitura de cache, limite folgado
 let inflight = 0;
 
@@ -163,6 +167,13 @@ const server = http.createServer(async (req, res) => {
     if (mailDomLimited(ip)) return json(res, 429, { error: 'Muitas requisições. Tente novamente em 1 minuto.' });
     const r = await mailDomApi({ d: url.searchParams.get('d') });
     log({ ev: 'maildom', ok: r.status === 200, ip: anon(ip) });
+    return json(res, r.status, r.body);
+  }
+  if (url.pathname === '/api/lookalike') { // variações do domínio registradas (DNS). Não registramos o domínio consultado.
+    const ip = clientIp(req);
+    if (lookalikeLimited(ip)) return json(res, 429, { error: 'Muitas requisições. Tente novamente em 1 minuto.' });
+    const r = await lookalikeApi({ d: url.searchParams.get('d') });
+    log({ ev: 'lookalike', ok: r.status === 200, ip: anon(ip) });
     return json(res, r.status, r.body);
   }
   if (url.pathname === '/api/status') { // independente do scanner: não usa SSRF nem o limite por domínio (URLs fixas)

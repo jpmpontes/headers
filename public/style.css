@@ -322,4 +322,10 @@ main:focus{outline:none}
 /* Menu com 5 links: contêiner mais largo e quebra em duas linhas quando não cabe */
 .topbar-in{max-width:1200px;gap:16px}
 .topbar .nav{gap:14px}
-@media (max-width:1020px){.topbar-in{flex-wrap:wrap;gap:8px 12px}.topbar .nav{order:3;flex-basis:100%}.topbar-in .theme-btn{margin-left:auto}}
+@media (max-width:1180px){.topbar-in{flex-wrap:wrap;gap:8px 12px}.topbar .nav{order:3;flex-basis:100%}.topbar-in .theme-btn{margin-left:auto}}
+
+.howto-list{margin:6px 0 0;padding-left:1.2rem}.howto-list li{margin:6px 0}
+#lstatus.error{color:var(--fail)}
+:root[data-theme=light] #lstatus.error{color:#c62d27}
+@media (prefers-color-scheme:light){:root:not([data-theme]) #lstatus.error{color:#c62d27}}
+.howto-list a{color:var(--accent)}

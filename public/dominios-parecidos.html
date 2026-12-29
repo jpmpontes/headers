@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Domínios parecidos com o seu | Verifica — Coreva Tech</title>
+  <meta name="description" content="Descubra quais variações do seu domínio (letras trocadas, outra terminação, hífen) já estão registradas e se têm e-mail configurado. Consulta feita só por DNS.">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/style.css">
+  <meta property="og:image" content="https://verifica.corevatech.com.br/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Verifica, da Coreva Tech: veja como o seu domínio aparece para um atacante">
+  <meta name="twitter:card" content="summary_large_image">
+  <script src="/theme.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Ir para o conteúdo</a>
+  <div class="topbar"><div class="topbar-in"><a class="brand" href="https://corevatech.com.br" aria-label="Coreva Tech"><img src="/favicon.svg" alt="" width="36" height="36"><span>Coreva Tech</span></a><nav class="nav" aria-label="Seções"><a href="/">Verifica Segurança</a><a href="/status">Status de nuvens</a><a href="/glossario/">Glossário</a><a href="/ip">Consulta de IP</a><a href="/analisar-email">Analisar e-mail</a><a href="/dominios-parecidos" aria-current="page">Domínios parecidos</a></nav><button id="theme" class="theme-btn" type="button" aria-label="Alternar tema claro ou escuro">☾</button><a class="btn-cta" href="https://corevatech.com.br" target="_blank" rel="noopener">Fale com a Coreva</a></div></div>
+  <main id="main">
+    <header>
+      <h1>Domínios <span>parecidos com o seu</span></h1>
+      <p>Golpistas registram endereços quase iguais ao da sua empresa para enviar e-mails e criar páginas falsas. Informe o seu domínio e veja quais variações comuns já estão registradas e se têm e-mail configurado. A consulta é feita só por DNS: não acessamos esses domínios.</p>
+    </header>
+
+    <section class="ipcard" aria-labelledby="h-q">
+      <h2 id="h-q">Seu domínio</h2>
+      <form id="lform" class="searchform" autocomplete="off">
+        <label for="ldom" class="sr">Domínio</label>
+        <input id="ldom" name="d" type="text" placeholder="suaempresa.com.br" inputmode="url" autocapitalize="none" spellcheck="false" maxlength="253" required>
+        <button type="submit" id="lgo">Verificar</button>
+      </form>
+      <div id="lstatus" role="status" aria-live="polite"></div>
+    </section>
+
+    <section id="lres" class="ipcard" aria-labelledby="h-res" hidden>
+      <h2 id="h-res" tabindex="-1">Resultado</h2>
+      <div id="lresumo"></div>
+      <div id="llista"></div>
+      <p class="hint" id="laviso"></p>
+    </section>
+
+    <section class="ipcard" aria-labelledby="h-que">
+      <h2 id="h-que">O que fazer com o resultado</h2>
+      <ul class="howto-list">
+        <li>Variações que <strong>recebem e-mail</strong> merecem atenção primeiro: podem ser usadas para enganar clientes e fornecedores.</li>
+        <li>Veja o que há em cada uma (digitando o endereço no navegador, nunca clicando em links de e-mails) e, se for uma imitação, peça a retirada ao registrador do domínio.</li>
+        <li>Proteja o seu próprio domínio com SPF, DKIM e DMARC em <em>reject</em> e avise clientes e parceiros sobre o golpe. Registre as variações mais prováveis. Saiba mais em <a href="/glossario/dominios-parecidos.html">Domínios parecidos</a> no glossário.</li>
+      </ul>
+    </section>
+
+    <p class="hint">A lista cobre as variações mais comuns (letras trocadas, teclas vizinhas, números no lugar de letras, hífen, outras terminações e letras de outros alfabetos), mas não todas as possíveis. Para analisar a segurança do seu domínio, use o <a href="/">Verifica Segurança</a>; para investigar um e-mail suspeito, use o <a href="/analisar-email">Analisar e-mail</a>.</p>
+    <footer>
+      <p class="foot-links"><a href="/">Verifica</a> · <a href="/status">Status</a> · <a href="/glossario/">Glossário</a> · <a href="/ip">Consulta de IP</a> · <a href="/analisar-email">Analisar e-mail</a> · <a href="/dominios-parecidos">Domínios parecidos</a> · <a href="/privacidade">Privacidade</a></p>
+      Consulta informativa feita só por DNS; não acessamos os domínios encontrados e não guardamos o domínio consultado.<br>
+      Nomes de empresas são usados apenas para identificá-las; não há parceria nem endosso. <a href="/privacidade">Política de Privacidade</a> · <a href="mailto:contato@corevatech.com.br">contato@corevatech.com.br</a>
+    </footer>
+  </main>
+  <script src="/dominios-parecidos.js"></script>
+</body>
+</html>

@@ -103,3 +103,10 @@ Página em que a pessoa cola o **cabeçalho** de um e-mail e recebe uma lista de
 - **Sinais:** SPF/DKIM/DMARC, alinhamento com o remetente visível, nome exibido com outro e-mail, domínio imitando marcas (lista em `MARCAS`), punycode, Reply-To, marcações de spam (X-Spam, SCL, Forefront), datas e ordem dos Received, domínio inexistente/sem DMARC, rDNS do servidor.
 - **Fora desta versão:** análise do texto e dos links (MIME), idade do domínio (RDAP) e receber e-mail de teste (exige servidor MX próprio).
 - Os dois endpoints são GET, com limite de 30/min por IP, e o log não registra IP nem domínios consultados.
+
+## Domínios parecidos (/dominios-parecidos)
+
+Gera até 160 variações do domínio (outras terminações, caracteres parecidos, letra a menos, letras trocadas, letra repetida, hífen, palavra acrescentada, tecla vizinha e letras de outro alfabeto em punycode) e faz **uma consulta MX por variação** (NXDOMAIN = livre; sem dados = registrada sem e-mail; com MX = registrada e recebe e-mail), mais uma consulta A nas registradas. Só DNS: nenhum dos domínios é acessado.
+
+- `GET /api/lookalike?d=<dominio>`: limite de 6/min por IP, 20 consultas em paralelo, teto de 12 s (resposta marcada `incompleto`), cache de 10 min só para respostas completas. O log não registra o domínio consultado.
+- Registrado não significa golpe. A lista cobre as variações mais comuns, não todas. Resolvedores que redirecionam NXDOMAIN (alguns provedores) podem gerar falsos "registrados".

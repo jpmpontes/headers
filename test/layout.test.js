@@ -13,6 +13,7 @@ const pages = {
   'privacidade.html': fs.readFileSync(path.join(pub, 'privacidade.html'), 'utf8'),
   'ip.html': fs.readFileSync(path.join(pub, 'ip.html'), 'utf8'),
   'analisar-email.html': fs.readFileSync(path.join(pub, 'analisar-email.html'), 'utf8'),
+  'dominios-parecidos.html': fs.readFileSync(path.join(pub, 'dominios-parecidos.html'), 'utf8'),
   'glossario/index.html': render()['glossario/index.html'],
   'glossario/csp.html': render()['glossario/csp.html'],
 };
@@ -50,7 +51,7 @@ test('index tem hero, skeleton, medidor e CTA contextual; status tem skeleton', 
   assert.ok(pages['status.html'].includes('skel-pc'));
 });
 test('app.js e theme.js: sem innerHTML/eval; tema guarda em try/catch', () => {
-  for (const f of ['app.js', 'theme.js', 'ip.js', 'analisar-email.js', 'emailhdr.js']) {
+  for (const f of ['app.js', 'theme.js', 'ip.js', 'analisar-email.js', 'emailhdr.js', 'dominios-parecidos.js']) {
     const s = fs.readFileSync(path.join(pub, f), 'utf8');
     assert.ok(!/innerHTML|eval\(|document\.write/.test(s), f);
   }
@@ -63,7 +64,7 @@ test('CSS: variáveis de tema, foco visível, movimento reduzido e contraste do 
 });
 
 test('todas as páginas trazem o link "Analisar e-mail" no menu', () => {
-  for (const [n, h] of Object.entries(pages)) assert.match(h, /<a href="\/analisar-email"[^>]*>Analisar e-mail<\/a><\/nav>/, n);
+  for (const [n, h] of Object.entries(pages)) assert.match(h, /<a href="\/analisar-email"[^>]*>Analisar e-mail<\/a><a href="\/dominios-parecidos"[^>]*>Domínios parecidos<\/a><\/nav>/, n);
 });
 test('analisar-email: textarea, opção offline, resultado oculto e aviso de que o texto não é enviado', () => {
   const h = pages['analisar-email.html'];
